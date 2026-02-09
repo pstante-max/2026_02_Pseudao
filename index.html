@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pseudonymisierung von Tabellen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pseudonymisierung von Tabellen</h1>
+      <p>
+        Verwalte Nachnamen und Kürzel, weise fortlaufende IDs zu und pseudonymisiere
+        Tabellen im selben Format.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1) Initiale Liste anlegen</h2>
+      <p class="hint">Format: <strong>Nachname,Kürzel</strong> pro Zeile (z. B. Mustermann,MM).</p>
+      <textarea id="seedInput" rows="6" placeholder="Nachname,Kürzel"></textarea>
+      <div class="actions">
+        <button id="seedButton" type="button">Liste übernehmen</button>
+        <span id="seedStatus" class="status"></span>
+      </div>
+      <div>
+        <h3>Bekannte Zuordnungen</h3>
+        <div class="table-wrapper">
+          <table id="mappingTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nachname</th>
+                <th>Kürzel</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Tabelle pseudonymisieren</h2>
+      <div class="grid">
+        <div>
+          <label for="tableInput">Tabelle eingeben</label>
+          <textarea id="tableInput" rows="10" placeholder="Spalten getrennt durch , ; oder Tab"></textarea>
+        </div>
+        <div>
+          <label for="columnSelect">Zu pseudonymisierende Spalte</label>
+          <select id="columnSelect"></select>
+          <label class="checkbox">
+            <input type="checkbox" id="hasHeader" checked />
+            Erste Zeile ist Kopfzeile
+          </label>
+          <div class="actions">
+            <button id="analyzeButton" type="button">Spalten erkennen</button>
+            <button id="processButton" type="button">Pseudonymisieren</button>
+          </div>
+          <div id="processStatus" class="status"></div>
+        </div>
+      </div>
+      <label for="tableOutput">Ausgabe</label>
+      <textarea id="tableOutput" rows="10" readonly></textarea>
+    </section>
+  </main>
+
+  <dialog id="unknownDialog">
+    <form method="dialog" id="unknownForm">
+      <h3>Unbekannter Eintrag</h3>
+      <p id="unknownValue"></p>
+      <fieldset>
+        <legend>Handelt es sich um …</legend>
+        <label><input type="radio" name="entryType" value="surname" required /> Nachname</label>
+        <label><input type="radio" name="entryType" value="initials" /> Kürzel</label>
+      </fieldset>
+      <fieldset>
+        <legend>Zuordnung</legend>
+        <label><input type="radio" name="linkMode" value="new" checked /> Neue ID anlegen</label>
+        <label><input type="radio" name="linkMode" value="existing" /> Zu vorhandenem Eintrag zuordnen</label>
+      </fieldset>
+      <div id="existingBlock" class="hidden">
+        <label for="existingValue">Vorhandener Nachname oder Kürzel</label>
+        <input id="existingValue" name="existingValue" type="text" />
+      </div>
+      <div id="newBlock" class="hidden">
+        <label for="counterpartValue" id="counterpartLabel">Gegenstück</label>
+        <input id="counterpartValue" name="counterpartValue" type="text" />
+      </div>
+      <div class="actions">
+        <button type="submit" value="confirm">Übernehmen</button>
+        <button type="button" id="cancelDialog">Abbrechen</button>
+      </div>
+      <p class="hint">Hinweis: Bei Zuordnung wird die bestehende ID wiederverwendet.</p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
